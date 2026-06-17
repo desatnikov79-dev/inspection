@@ -1,0 +1,6 @@
+@InspectionApi_HostAddress = http://localhost:5167
+
+GET {{InspectionApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

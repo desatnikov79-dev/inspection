@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инспекции - Компактная форма</title>
+    <!-- ПОДКЛЮЧЕНИЕ ОТДЕЛЬНОГО CSS ФАЙЛА -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Новая запись инспекции</h1>
+
+        <form id="inspectionForm">
+            
+            <!-- Базовые данные -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fio">ФИО *</label>
+                  <input type="text" name="FIO" id="fioInput" placeholder="ФИО">
+                </div>
+                <div class="form-group">
+                    <label for="dateValue">Дата проверки *</label>
+                    <input type="date" id="dateValue" name="dateValue" required>
+                </div>
+            </div>
+     
+<div class="form-group check-type">
+    <label for="CheckType">Тип проверки *</label>
+    <select id="CheckType" name="CheckType" required>
+        <option value="" disabled selected>Выберите тип проверки</option>
+        <option value="первичную">первичную</option>
+        <option value="периодическую">периодическую</option>
+        <option value="предварительную">предварительную</option>
+    </select>
+</div>
+
+
+              <!-- Канал и Помещение -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="Kanal">Канал</label>
+                    <select id="Kanal" name="Kanal">
+                        <option value="" disabled selected>Выберите канал</option>
+                        <option value="вентиляционных, дымовых">вентиляционных, дымовых</option>
+                        <option value="вентиляционных">вентиляционных</option>
+                        <option value="дымовых">дымовых</option>           
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="pomeshchenie">Помещение</label>
+                    <select id="pomeshchenie" name="pomeshchenie">
+                        <option value="" disabled selected>Выберите помещение</option>
+                        <option value="Кухня">Кухня</option>
+                        <option value="Теплогенераторная">Теплогенераторная</option>
+                        <option value="Котельная">Котельная</option>
+                        <option value="Помещение с газоиспользующим оборудованием">Помещение с газовым оборудованием</option>
+                    </select>
+                </div>
+            </div> 
+
+            <!-- Здание и Этажи -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="zdanie">Тип здания</label>
+                    <select id="zdanie" name="zdanie">
+                        <option value="" disabled selected>Выберите тип</option>
+                        <option value="одноквартирный, жилой">одноквартирный, жилой</option>
+                        <option value="двухквартирный, жилой">двухквартирный, жилой</option>
+                        <option value="многоквартирный, жилой">многоквартирный, жилой</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="etaj">Этажность</label>
+                    <select id="etaj" name="etaj">
+                        <option value="" disabled selected>Выберите этажность</option>
+                        <option value="одноэтажный">одноэтажный</option>
+                        <option value="двухэтажный">двухэтажный</option>
+                        <option value="трехэтажный">трехэтажный</option>
+                        <option value="четырехэтажный">четырехэтажный</option>
+                    </select>
+                </div>
+            </div> 
+
+            <!-- Адрес -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="gorod">Населенный пункт</label>
+                    <select id="gorod" name="gorod">
+                        <option value="" disabled selected>Выберите</option>
+                         <option value="д.Задворка">д.Задворка</option>
+                        <option value="д.Калиниха">д.Калиниха</option>
+                        <option value="д.Капустиха">д.Капустиха</option>
+                        <option value="д.Осиновка">д.Осиновка</option>
+                        <option value="д.Чернышиха">д.Чернышиха</option>
+                        <option value="д.Чухломка">д.Чухломка</option>
+                        <option value="п.Калиниха">п.Калиниха</option>
+                        <option value="р.п.Воскресенское">р.п.Воскресенское</option>
+                        <option value="с.Владимирское">с.Владимирское</option>
+                    </select>
+                </div>
+                <!-- Блок радиокнопок (Тип улицы) -->
+                <div class="form-group" style="display: flex; align-items: end; gap: 15px;">
+                     <label style="font-weight: 600; font-size: 13px; text-transform: uppercase;">Тип улицы</label>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <label class="radio-item" style="padding: 5px 10px; background: #f3f4f6;">
+                            <input type="radio" name="streetType" value="ул." checked> ул.
+                        </label>
+                        <label class="radio-item" style="padding: 5px 10px; background: #f3f4f6;">
+                            <input type="radio" name="streetType" value="пер."> пер.
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Улица и Дом -->
+             <div class="form-grid full-width">
+                <div class="form-group">
+                    <label for="street">Название улицы *</label>
+                    <select id="street" name="street" required style="min-height: 40px;"></select>
+                </div>
+                <div class="form-group">
+                    <label for="dom">Номер дома *</label>
+                    <input type="text" id="dom" name="dom" required placeholder="Например: 15 или 15А">
+                </div>
+            </div> 
+
+            <!-- Котел и Плита -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="kotel">Модель котла</label>
+                    <select id="kotel" name="kotel">
+                        <option value="" disabled selected>Выберите модель...</option>
+                      <!-- Electrolux -->
+        <option value="Electrolux GWH 10 HIGH FERFORMANCE ECO">Electrolux GWH 10 HIGH FERFORMANCE ECO</option>
+        <option value="ALIXIA 24FF">ALIXIA 24FF</option>
+        <option value="ALIXIA S 24FF">ALIXIA S 24FF</option>
+
+        <!-- Ariston -->
+        <option value="Ariston 24FF">Ariston 24FF</option>
+        <option value="ARISTON Caros x24 cf">ARISTON Caros x24 cf</option>
+        <option value="ARISTON EGIS PLUS 24">ARISTON EGIS PLUS 24</option>
+        <option value="ARISTON FAST EVO ONT B 14 EU">ARISTON FAST EVO ONT B 14 EU</option>
+        <option value="Ariston fast-14B">Ariston fast-14B</option>
+        <option value="ARISTON HS XC 24FF NG">ARISTON HS XC 24FF NG</option>
+
+        <!-- ARTU -->
+        <option value="ARTU 11,6">ARTU 11,6</option>
+        <option value="ARTU 12.5">ARTU 12.5</option>
+
+        <!-- BALLU, Baltur -->
+        <option value="BALLU cwh 10 warmix">BALLU cwh 10 warmix</option>
+        <option value="Baltur Tesis 24">Baltur Tesis 24</option>
+
+        <!-- BAXI -->
+        <option value="BAXI 4S 18F">BAXI 4S 18F</option>
+        <option value="BAXI eco classic 24F">BAXI eco classic 24F</option>
+        <option value="BAXI eco life 1.24F">BAXI eco life 1.24F</option>
+        <option value="BAXI eco life 24F">BAXI eco life 24F</option>
+        <option value="BAXI ECO4s 10F">BAXI ECO4s 10F</option>
+        <option value="BAXI ECO4s 18F">BAXI ECO4s 18F</option>
+        <option value="BAXI ECO4s 24">BAXI ECO4s 24</option>
+        <option value="BAXI ECO4s 24F">BAXI ECO4s 24F</option>
+        <option value="BAXI ECO4s 24K">BAXI ECO4s 24K</option>
+        <option value="BAXI ECO5 compact 14F">BAXI ECO5 compact 14F</option>
+        <option value="BAXI ECO5 compact 24F">BAXI ECO5 compact 24F</option>
+        <option value="BAXI EcoFour 24F">BAXI EcoFour 24F</option>
+        <option value="BAXI Eco-home 24F">BAXI Eco-home 24F</option>
+        <option value="BAXI ecolife 24F">BAXI ecolife 24F</option>
+        <option value="BAXI econova 14F">BAXI econova 14F</option>
+        <option value="BAXI econova 24F">BAXI econova 24F</option>
+        <option value="BAXI econova 31F">BAXI econova 31F</option>
+        <option value="BAXI Fourtech 24F">BAXI Fourtech 24F</option>
+        <option value="BAXI Luna 240i">BAXI Luna 240i</option>
+        <option value="BAXI LUNA 3 240 Fi">BAXI LUNA 3 240 Fi</option>
+        <option value="BAXI LUNA 3 310F">BAXI LUNA 3 310F</option>
+        <option value="BAXI LUNA 3 Comfort">BAXI LUNA 3 Comfort</option>
+        <option value="BAXI Luna platinum+ 33GA">BAXI Luna platinum+ 33GA</option>
+        <option value="BAXI MAIN5 24F">BAXI MAIN5 24F</option>
+        <option value="BAXI MAINFOUR 24F">BAXI MAINFOUR 24F</option>
+
+        <!-- Bosch -->
+        <option value="Bosch Gaz 2000 W">Bosch Gaz 2000 W</option>
+        <option value="Bosch Gaz 4000 W ZWA 24-2A">Bosch Gaz 4000 W ZWA 24-2A</option>
+        <option value="Bosch Gaz 6000 W">Bosch Gaz 6000 W</option>
+        <option value="Bosch Therm 2000">Bosch Therm 2000</option>
+        <option value="Bosch WBN 6000-24C">Bosch WBN 6000-24C</option>
+
+        <!-- Buderus -->
+        <option value="Buderus 24K">Buderus 24K</option>
+        <option value="Buderus U072-24K">Buderus U072-24K</option>
+
+        <!-- Chaffoteaux -->
+        <option value="Chaffoteaux Alixia S 24F">Chaffoteaux Alixia S 24F</option>
+        <option value="Chaffoteaux Alixia S18FF">Chaffoteaux Alixia S18FF</option>
+        <option value="Chaffoteaux Alixia Ultra 24 FF">Chaffoteaux Alixia Ultra 24 FF</option>
+        <option value="Chaffoteaux Alixia Ultra 24 СF">Chaffoteaux Alixia Ultra 24 СF</option>
+        <option value="Chaffoteaux Alixia Ultra С 24FF NG">Chaffoteaux Alixia Ultra С 24FF NG</option>
+
+        <!-- Demrad -->
+        <option value="Demrad BK (HK)-117">Demrad BK (HK)-117</option>
+        <option value="Demrad HK-117 BS">Demrad HK-117 BS</option>
+
+        <!-- E.C.A. -->
+        <option value="E.C.A. Gelios plus 24 HM NG">E.C.A. Gelios plus 24 HM NG</option>
+        <option value="E.C.A. Gelios plus 28 HM NG">E.C.A. Gelios plus 28 HM NG</option>
+        <option value="E.C.A. Gerda 24HM">E.C.A. Gerda 24HM</option>
+        <option value="E.C.A. Gerda 28HST NG">E.C.A. Gerda 28HST NG</option>
+        <option value="E.C.A. Gerda 33HM">E.C.A. Gerda 33HM</option>
+        <option value="E.C.A. Gerda 35HM">E.C.A. Gerda 35HM</option>
+        <option value="E.C.A. Gerda HST24 NG">E.C.A. Gerda HST24 NG</option>
+        <option value="E.C.A. Proteus+blue 24HM NG">E.C.A. Proteus+blue 24HM NG</option>
+
+        <!-- Elsotherm, Federica, Ferroli -->
+        <option value="Elsotherm B23 Fi">Elsotherm B23 Fi</option>
+        <option value="Federica bugatti varme 24">Federica bugatti varme 24</option>
+        <option value="Ferroli Arene F">Ferroli Arene F</option>
+        <option value="Ferroli DIVA F20">Ferroli DIVA F20</option>
+        <option value="Ferroli eco comfort">Ferroli eco comfort</option>
+        <option value="Ferroli F24D">Ferroli F24D</option>
+        <option value="Ferroli fortuna 24F">Ferroli fortuna 24F</option>
+        <option value="Ferroli Fortuna C 24">Ferroli Fortuna C 24</option>
+        <option value="Ferroli torino 12.5">Ferroli torino 12.5</option>
+        <option value="Ferroli Vitabel F24">Ferroli Vitabel F24</option>
+        <option value="Ferroli vitatech D F 24">Ferroli vitatech D F 24</option>
+
+        <!-- Fondital, Gepard, Haier -->
+        <option value="Fondital Minorca plus CTFS 24CU">Fondital Minorca plus CTFS 24CU</option>
+        <option value="Gepard 23 MTV">Gepard 23 MTV</option>
+        <option value="Haier Urban 2.24 TM">Haier Urban 2.24 TM</option>
+        <option value="Hi-therm optimus 24">Hi-therm optimus 24</option>
+        <option value="Homsys world alpha E24">Homsys world alpha E24</option>
+
+        <!-- Kiturami -->
+        <option value="Kiturami TGB HIFIN-17">Kiturami TGB HIFIN-17</option>
+        <option value="Kiturami Twin Alpha-16">Kiturami Twin Alpha-16</option>
+        <option value="Kiturami TWIN ALPHA-20">Kiturami TWIN ALPHA-20</option>
+        <option value="Kiturami world alpha Е-24">Kiturami world alpha Е-24</option>
+        <option value="Kiturami world plus 20">Kiturami world plus 20</option>
+
+        <!-- Kotitonttu, MIZUDO, Moguchi -->
+        <option value="Kotitonttu toivo t24">Kotitonttu toivo t24</option>
+        <option value="MIZUDO M24Т">MIZUDO M24Т</option>
+        <option value="MIZUDO M28Т">MIZUDO M28Т</option>
+        <option value="MIZUDO M30Т">MIZUDO M30Т</option>
+        <option value="Moguchi GBL24F">Moguchi GBL24F</option>
+
+        <!-- Navien (Ace и Deluxe) -->
+        <option value="Navien Ace 24 AN CF">Navien Ace 24 AN CF</option>
+        <option value="Navien Ace Coaxial-13K">Navien Ace Coaxial-13K</option>
+        <option value="Navien Ace Coaxial-24K">Navien Ace Coaxial-24K</option>
+        <option value="Navien Ace-13AN">Navien Ace-13AN</option>
+        <option value="Navien Ace-16AN">Navien Ace-16AN</option>
+        <option value="Navien Ace-24N">Navien Ace-24N</option>
+        <option value="Navien Ace-24AN">Navien Ace-24AN</option>
+        <option value="Navien ATMO 24AN">Navien ATMO 24AN</option>
+        <option value="Haier TECH LINE 1.24 ti">Haier TECH LINE 1.24 ti</option>
+
+        <option value="Navien Deluxe 24 ff">Navien Deluxe 24 ff</option>
+        <option value="Navien Deluxe Coaxial–16K">Navien Deluxe Coaxial–16K</option>
+        <option value="Navien Deluxe Coaxial–20K">Navien Deluxe Coaxial–20K</option>
+        <option value="Navien Deluxe Coaxial–24K">Navien Deluxe Coaxial–24K</option>
+        <option value="Navien Deluxe ONE Coaxial- 40K">Navien Deluxe ONE Coaxial- 40K</option>
+        <option value="Navien Deluxe S Coaxial–24K">Navien Deluxe S Coaxial–24K</option>
+        <option value="Navien Deluxe Е Coaxial-16К">Navien Deluxe Е Coaxial-16К</option>
+        <option value="Navien Deluxe Е Coaxial–24K">Navien Deluxe Е Coaxial–24K</option>
+        <option value="Navien Deluxe С 16К">Navien Deluxe С 16К</option>
+        <option value="Navien Deluxe С Coaxial–24K">Navien Deluxe С Coaxial–24K</option>
+        <option value="Navien Deluxe С Coaxial–30K">Navien Deluxe С Coaxial–30K</option>
+
+        <option value="Navien NGB 150-24А">Navien NGB 150-24А</option>
+        <option value="Navien NGB 210-10 K">Navien NGB 210-10 K</option>
+        <option value="Navien NGB210- 24K">Navien NGB210- 24K</option>
+
+        <!-- Neva, Olical, Protherm -->
+        <option value="Neva 4508">Neva 4508</option>
+        <option value="Olical JLG 24">Olical JLG 24</option>
+        <option value="Protherm Gepard 23 MTV">Protherm Gepard 23 MTV</option>
+        <option value="Protherm Gepard 23 MOV">Protherm Gepard 23 MOV</option>
+        <option value="Protherm Gepard 24 MOV">Protherm Gepard 24 MOV</option>
+        <option value="Protherm Jaguar 24">Protherm Jaguar 24</option>
+        <option value="Protherm медведь">Protherm медведь</option>
+        <option value="ROC winner b23a">ROC winner b23a</option>
+
+        <!-- Sime -->
+        <option value="Sime Brava One 25 OF">Sime Brava One 25 OF</option>
+        <option value="Sime DGT 25 BF">Sime DGT 25 BF</option>
+        <option value="Sime Format DGT 25">Sime Format DGT 25</option>
+        <option value="SIME Format DGT 25-30BF">SIME Format DGT 25-30BF</option>
+        <option value="SIME METROPOLIS DGT 25BF">SIME METROPOLIS DGT 25BF</option>
+        <option value="Sime RX 48 CE IONO">Sime RX 48 CE IONO</option>
+
+        <!-- Skat, STRATTOS, Termica -->
+        <option value="Skat GB18">Skat GB18</option>
+        <option value="STRATTOS 12.5">STRATTOS 12.5</option>
+        <option value="Strattos avangard 24">Strattos avangard 24</option>
+        <option value="STRATTOS КОГВ 30К">STRATTOS КОГВ 30К</option>
+        <option value="Termica grata 24sf">Termica grata 24sf</option>
+        <option value="Termica gratta">Termica gratta</option>
+        <option value="Termica grаta 24F">Termica grаta 24F</option>
+        <option value="termica grаta 24SF">termica grаta 24SF</option>
+         <option value="Termica vita 24F">Termica vita 24F</option>
+        <option value="Tiberis MAXI S24F">Tiberis MAXI S24F</option>
+        <option value="Vaillant turbo fit 242/5-2">Vaillant turbo fit 242/5-2</option>
+        <option value="Vaillant atmo tec pro vuw 242/3-3">Vaillant atmo tec pro vuw 242/3-3</option>
+        <option value="Vaillant turbo TEC plus VUW 242/5-3">Vaillant turbo TEC plus VUW 242/5-3</option>
+        <option value="Vaillant turbo TEC plus VUW 362/5-5">Vaillant turbo TEC plus VUW 362/5-5</option>
+        <option value="Vaillant turbo TEC pro">Vaillant turbo TEC pro</option>
+        <option value="Vaillant turbo TECpro VUW INT 242/3-3R2">Vaillant turbo TECpro VUW INT 242/3-3R2</option>
+        <option value="Vaillant vvn 242/5-2 (H – RU)">Vaillant vvn 242/5-2 (H – RU)</option>
+
+        <!-- Vargaz, Viessmann, Weller, Wertrus -->
+        <option value="Vargaz АОГВ-11.6">Vargaz АОГВ-11.6</option>
+        <option value="Vargaz КОГ-10">Vargaz КОГ-10</option>
+        <option value="Viessmann vitopend 100W 24 квт З.К.С.">Viessmann vitopend 100W 24 квт З.К.С.</option>
+        <option value="Weller Mars 26">Weller Mars 26</option>
+        <option value="Wertrus 10 P">Wertrus 10 P</option>
+        <option value="WERTRUS eco 24 CF">WERTRUS eco 24 CF</option>
+
+        <!-- Отечественные (АКГВ, АОГВ) -->
+        <option value="АКГВ 17,4-1">АКГВ 17,4-1</option>
+        <option value="АКГВ 17,4-3">АКГВ 17,4-3</option>
+        <option value="АКГВ-11,6">АКГВ-11,6</option>
+        <option value="АО Боринское АОГВ 23,2-1">АО Боринское АОГВ 23,2-1</option>
+        <option value="АОГВ 11,6-1">АОГВ 11,6-1</option>
+        <option value="АОГВ 15,5-1 Газовик">АОГВ 15,5-1 Газовик</option>
+        <option value="АОГВ УГ-САБК-Е-17,4-1">АОГВ УГ-САБК-Е-17,4-1</option>
+        <option value="АОГВ-11,6 Aspect">АОГВ-11,6 Aspect</option>
+        <option value="АОГВ-11,6-3">АОГВ-11,6-3</option>
+        <option value="АОГВ-17,4-1 (М)">АОГВ-17,4-1 (М)</option>
+        <option value="АОГВ-17,5 кВ">АОГВ-17,5 кВ</option>
+        <option value="АОГВК-11,6-3">АОГВК-11,6-3</option>
+
+        <!-- Другие модели -->
+        <option value="Астра ВПГ-18 8910-15">Астра ВПГ-18 8910-15</option>
+
+        <!-- Конорд -->
+        <option value="Кондор КСЦ-ГВ-12Н">Кондор КСЦ-ГВ-12Н</option>
+        <option value="Конорд">Конорд</option>
+        <option value="Конорд АОГВК-11,6">Конорд АОГВК-11,6</option>
+        <option value="Конорд КС-Г-12Н">Конорд КС-Г-12Н</option>
+        <option value="Конорд КС-Г-12Т-Э">Конорд КС-Г-12Т-Э</option>
+        <option value="Конорд КС-ТГ-16Н">Конорд КС-ТГ-16Н</option>
+        <option value="Конорд КСЦГ-10S">Конорд КСЦГ-10S</option>
+        <option value="Конорд КСц-Г-10Н">Конорд КСц-Г-10Н</option>
+        <option value="Конорд КСЦ-Г-12S">Конорд КСЦ-Г-12S</option>
+        <option value="Конорд КСЦГ-12S-3">Конорд КСЦГ-12S-3</option>
+        <option value="Конорд КСЦ-Г-12Н">Конорд КСЦ-Г-12Н</option>
+        <option value="Конорд КСЦ-Г-13">Конорд КСЦ-Г-13</option>
+        <option value="Конорд КСЦ-ГВ-12s-3">Конорд КСЦ-ГВ-12s-3</option>
+        <option value="Конорд КСЦ-ГВ-18">Конорд КСЦ-ГВ-18</option>
+
+        <!-- Лемакс -->
+        <option value="Лемакс Classic 60">Лемакс Classic 60</option>
+        <option value="Лемакс Prime V24">Лемакс Prime V24</option>
+        <option value="Лемакс Prime МА24">Лемакс Prime МА24</option>
+        <option value="Лемакс класик 10">Лемакс класик 10</option>
+        <option value="Лемакс Премиум 10">Лемакс Премиум 10</option>
+        <option value="Лемакс Премиум 12,5">Лемакс Премиум 12,5</option>
+        <option value="Лемакс Премиум 16">Лемакс Премиум 16</option>
+        <option value="Лемакс Премиум 25N">Лемакс Премиум 25N</option>
+        <option value="Лемакс Премиум 35">Лемакс Премиум 35</option>
+
+        <!-- Остальные -->
+        <option value="ЛУЧ КСГВ-10">ЛУЧ КСГВ-10</option>
+        <option value="МАРК-16">МАРК-16</option>
+        <option value="ТеплоРус Добрыня 12,5 кВт">ТеплоРус Добрыня 12,5 кВт</option>
+        <option value="ТРД 10кВт">ТРД 10кВт</option>
+        <option value="Юнкер КСГ-16">Юнкер КСГ-16</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="Plita">Плита</label>
+                    <select id="Plita" name="Plita">
+                       <option value="ПГ-2">ПГ-2</option>
+                        <option value="ПГ-3">ПГ-3</option>
+                        <option value="ПГ-4">ПГ-4</option>
+                        <option value="ВПГ-2">ВПГ-2</option>
+                        <option value="ВПГ-3">ВПГ-3</option>
+                        <option value="ВПГ-4">ВПГ-4</option>
+                        <option value="нет">нет</option>
+                    </select>
+                </div>
+            </div>
+
+       <!-- ПАРАМЕТРЫ ПОМЕЩЕНИЯ -->
+<fieldset class="channel-block">
+    <legend>Параметры помещения</legend>
+    
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="areaVent">Площадь помещения (м²)</label>
+            <input type="number" step="0.01" id="areaVent" name="areaVent" placeholder="0.00">
+        </div>
+        
+        <div class="form-group">
+            <label for="Visota">Высота помещения</label>
+            <input type="number" step="0.01" id="Visota" name="Visota" placeholder="0.00">
+        </div>
+        
+        <div class="form-group">
+            <label for="volume">Объем помещения (м³)</label>
+            <input type="number" step="0.01" id="volume" name="volume" placeholder="0.00">
+        </div>
+    </div>
+</fieldset>
+
+<!-- ПОГОДНЫЕ УСЛОВИЯ -->
+<fieldset class="channel-block">
+    <legend>Погодные условия</legend>
+    
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="temperature">Температура (°C)</label>
+            <input type="number" step="0.1" id="temperature" name="temperature" placeholder="0.0">
+        </div>
+        
+        <div class="form-group">
+            <label for="pressure">Атмосферное давление (мм рт.ст.)</label>
+            <input type="number" step="1" id="pressure" name="pressure" placeholder="760">
+        </div>
+        
+         <div class="form-group">
+            <label for="windDirection">Ветер (напр. м/с)</label>
+            <input type="text" id="windDirection" name="windDirection" placeholder="СЗ, СВ, Ю и т.д.">
+        </div>
+
+    </div>
+</fieldset>
+
+            <!-- Блок "Канал №1" - теперь это настоящий fieldset -->
+            <fieldset class="channel-block">
+                <legend>Канал №1</legend>
+
+                <!-- Тип канала (Радио) - ПОДНЯТ ВЫШЕ, шрифт уменьшен -->
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="channel_type" value="smoke" checked>
+                        <span>Дымовой</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="channel_type" value="vent">
+                        <span>Вентиляционный</span>
+                    </label>
+                </div>
+
+                <!-- Материал и Сечение в одну строку -->
+                <div class="compact-row">
+                    <div class="form-group">
+                        <label for="MatKanala1">Материал канала</label>
+                        <select id="MatKanala1" name="channel_material">
+                            <option value="" disabled selected>Выберите...</option>
+                            <option value="Асб. цемент">Асб. цемент</option>
+                            <option value="Металл">Металл</option>
+                            <option value="Кирпич">Кирпич</option>
+                            <option value="ПВХ труба">ПВХ труба</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="SechenKanala1">Сечение канала</label>
+                        <select id="SechenKanala1" name="channel_section">
+                            <option value="" disabled selected>Выберите...</option>
+                           <option value="100x100">100x100</option>
+                <option value="100x200">100x200</option>
+                <option value="120x120">120x120</option>
+                <option value="120x150">120x150</option>
+                <option value="120x380">120x380</option>
+                <option value="125x125">125x125</option>
+                <option value="125x130">125x130</option>
+                <option value="130x150">130x150</option>
+                <option value="140x140">140x140</option>
+                <option value="140x150">140x150</option>
+                <option value="150x125">150x125</option>
+                <option value="150x150">150x150</option>
+                <option value="150x250">150x250</option>
+                <option value="170x120">170x120</option>
+                <option value="200x140">200x140</option>
+                <option value="200x200">200x200</option>
+                <option value="d=100">d=100</option>
+                <option value="d=100x60">d=100x60</option>
+                <option value="d=110">d=110</option>
+                <option value="d=115">d=115</option>
+                <option value="d=120">d=120</option>
+                <option value="d=130">d=130</option>
+                <option value="d=140">d=140</option>
+                <option value="d=150">d=150</option>
+                <option value="d=160">d=160</option>
+                <option value="d=180">d=180</option>
+                <option value="d=200">d=200</option>
+                <option value="d=210">d=210</option>
+                <option value="d=215">d=215</option>
+                <option value="d=220">d=220</option>
+                <option value="d=230">d=230</option>
+                <option value="d=250">d=250</option>
+                <option value="d=300">d=300</option>
+                <option value="d=75">d=75</option>
+                <option value="d=80">d=80</option>     
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Скорость и Па -->
+                <div class="compact-row" style="margin-top: 16px;">
+                    <div class="form-group">
+                        <label for="speed">Скорость (м/с)</label>
+                        <input type="number" id="speed" name="speed" step="0.01" placeholder="2.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="pa">Па</label>
+                        <input type="number" id="pa" name="pa" step="0.1" placeholder="10.5">
+                    </div>
+                </div>
+            </fieldset>
+
+         <!-- БЛОК "КАНАЛ №2" -->
+           <fieldset class="channel-block">
+    <legend>Канал №2</legend>
+    
+    <!-- Тип канала: name="ChannelType2" -->
+    <div class="radio-group">
+        <label class="radio-item">
+            <input type="radio" name="ChannelType2" value="smoke" checked>
+            <span>Дымовой</span>
+        </label>
+        <label class="radio-item">
+            <input type="radio" name="ChannelType2" value="vent">
+            <span>Вентиляционный</span>
+        </label>
+    </div>
+
+    <!-- Материал и Сечение (оставь как было, имена совпадают) -->
+    <div class="compact-row">
+        <div class="form-group">
+            <label for="MatKanala2">Материал канала</label>
+            <select id="MatKanala2" name="MatKanala2">
+                <option value="" disabled selected>Выберите...</option>
+                <option value="Асб. цемент">Асб. цемент</option>
+                <option value="Металл">Металл</option>
+                <option value="Кирпич">Кирпич</option>
+                <option value="ПВХ труба">ПВХ труба</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="SechenKanala2">Сечение канала</label>
+            <select id="SechenKanala2" name="SechenKanala2">
+                 <!-- опции оставь старые -->
+                 <option value="" disabled selected>Выберите...</option>
+                  <option value="100x100">100x100</option>
+                <option value="100x200">100x200</option>
+                <option value="120x120">120x120</option>
+                <option value="120x150">120x150</option>
+                <option value="120x380">120x380</option>
+                <option value="125x125">125x125</option>
+                <option value="125x130">125x130</option>
+                <option value="130x150">130x150</option>
+                <option value="140x140">140x140</option>
+                <option value="140x150">140x150</option>
+                <option value="150x125">150x125</option>
+                <option value="150x150">150x150</option>
+                <option value="150x250">150x250</option>
+                <option value="170x120">170x120</option>
+                <option value="200x140">200x140</option>
+                <option value="200x200">200x200</option>
+                <option value="d=100">d=100</option>
+                <option value="d=100x60">d=100x60</option>
+                <option value="d=110">d=110</option>
+                <option value="d=115">d=115</option>
+                <option value="d=120">d=120</option>
+                <option value="d=130">d=130</option>
+                <option value="d=140">d=140</option>
+                <option value="d=150">d=150</option>
+                <option value="d=160">d=160</option>
+                <option value="d=180">d=180</option>
+                <option value="d=200">d=200</option>
+                <option value="d=210">d=210</option>
+                <option value="d=215">d=215</option>
+                <option value="d=220">d=220</option>
+                <option value="d=230">d=230</option>
+                <option value="d=250">d=250</option>
+                <option value="d=300">d=300</option>
+                <option value="d=75">d=75</option>
+                <option value="d=80">d=80</option>   
+            </select>
+        </div>
+    </div>
+
+    <!-- Скорость и Па: ИСПРАВЛЕНО на speed2 и pa2 -->
+    <div class="compact-row" style="margin-top: 16px;">
+        <div class="form-group">
+            <label for="speed2">Скорость (м/с)</label>
+            <!-- name="speed2" → C# double? speed2 -->
+            <input type="number" id="speed2" name="speed2" step="0.01" placeholder="2.5">
+        </div>
+        <div class="form-group">
+            <label for="pa2">Па</label>
+            <!-- name="pa2" → C# double? pa2 -->
+            <input type="number" id="pa2" name="pa2" step="0.1" placeholder="10.5">
+        </div>
+    </div>
+</fieldset>
+
+
+ <!-- БЛОК "КАНАЛ №3" -->
+            <fieldset class="channel-block">
+    <legend>Канал №3</legend>
+    
+    <!-- Тип канала: name="ChannelType3" -->
+    <div class="radio-group">
+        <label class="radio-item">
+            <input type="radio" name="ChannelType3" value="smoke" checked>
+            <span>Дымовой</span>
+        </label>
+        <label class="radio-item">
+            <input type="radio" name="ChannelType3" value="vent">
+            <span>Вентиляционный</span>
+        </label>
+    </div>
+
+    <!-- Материал и Сечение (оставь как было, имена совпадают) -->
+    <div class="compact-row">
+        <div class="form-group">
+            <label for="MatKanala3">Материал канала</label>
+            <select id="MatKanala3" name="MatKanala3">
+                <option value="" disabled selected>Выберите...</option>
+                <option value="Асб. цемент">Асб. цемент</option>
+                <option value="Металл">Металл</option>
+                <option value="Кирпич">Кирпич</option>
+                <option value="ПВХ труба">ПВХ труба</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="SechenKanala3">Сечение канала</label>
+            <select id="SechenKanala3" name="SechenKanala3">
+                 <!-- опции оставь старые -->
+                 <option value="" disabled selected>Выберите...</option>
+                  <option value="100x100">100x100</option>
+                <option value="100x200">100x200</option>
+                <option value="120x120">120x120</option>
+                <option value="120x150">120x150</option>
+                <option value="120x380">120x380</option>
+                <option value="125x125">125x125</option>
+                <option value="125x130">125x130</option>
+                <option value="130x150">130x150</option>
+                <option value="140x140">140x140</option>
+                <option value="140x150">140x150</option>
+                <option value="150x125">150x125</option>
+                <option value="150x150">150x150</option>
+                <option value="150x250">150x250</option>
+                <option value="170x120">170x120</option>
+                <option value="200x140">200x140</option>
+                <option value="200x200">200x200</option>
+                <option value="d=100">d=100</option>
+                <option value="d=100x60">d=100x60</option>
+                <option value="d=110">d=110</option>
+                <option value="d=115">d=115</option>
+                <option value="d=120">d=120</option>
+                <option value="d=130">d=130</option>
+                <option value="d=140">d=140</option>
+                <option value="d=150">d=150</option>
+                <option value="d=160">d=160</option>
+                <option value="d=180">d=180</option>
+                <option value="d=200">d=200</option>
+                <option value="d=210">d=210</option>
+                <option value="d=215">d=215</option>
+                <option value="d=220">d=220</option>
+                <option value="d=230">d=230</option>
+                <option value="d=250">d=250</option>
+                <option value="d=300">d=300</option>
+                <option value="d=75">d=75</option>
+                <option value="d=80">d=80</option>   
+            </select>
+        </div>
+    </div>
+
+    <!-- Скорость и Па: ИСПРАВЛЕНО на speed3 и pa3 -->
+    <div class="compact-row" style="margin-top: 16px;">
+        <div class="form-group">
+            <label for="speed3">Скорость (м/с)</label>
+            <!-- name="speed3" → C# double? speed3 -->
+            <input type="number" id="speed3" name="speed3" step="0.01" placeholder="2.5">
+        </div>
+        <div class="form-group">
+            <label for="pa3">Па</label>
+            <!-- name="pa3" → C# double? pa3 -->
+            <input type="number" id="pa3" name="pa3" step="0.1" placeholder="10.5">
+        </div>
+    </div>
+</fieldset>
+
+<!-- Добавляем блок для сообщений -->
+<div id="message" style="margin-top: 20px; padding: 10px; border-radius: 5px; display: none;">
+    <!-- Стили для сообщений -->
+    <style>
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .info {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+    </style>
+</div>
+
+
+<button type="submit" class="form-grid full-width">
+            Сохранить запись
+        </button>
+
+ <script src="script.js"></script>
+</body>
+</html>
